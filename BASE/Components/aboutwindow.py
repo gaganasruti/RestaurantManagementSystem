@@ -27,5 +27,5 @@ class AboutWindow(tk.Toplevel):
             justify='left',
             padding=(5, 50, 0, 0),
             font=("Helvetica Bold", 12),
-            text="This application is developed by Aliyev Nurlan as a final project for Programming course of Msc. in Construction Information Technology Engineering. Main functionality of this app involves managing a restaurant system, facilitating the order process between customer an the kitchen chief. Date of development December 2022.")
+            text="This application is developed by Gagana as a activity project for Cloud computing course in CSE. Main functionality of this app involves managing a restaurant system, facilitating the order process between customer an the kitchen chief. ")
         about_lbl.pack()

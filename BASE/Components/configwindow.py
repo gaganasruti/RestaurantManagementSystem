@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
 
-from database import Database
+from Database import Database
 
 
 class ConfigWindow(tk.Toplevel):
@@ -20,22 +20,32 @@ class ConfigWindow(tk.Toplevel):
         self.center_x = int(screen_width/2 - self.win_width/2)
         self.center_y = int(screen_height/2 - self.win_height/2)
 
-        self.geometry(
-            f'{self.win_width}x{self.win_height}+{self.center_x}+{self.center_y}')
         self.title('Restaurant Management System')
-        self.resizable(False, False)
+        self.state('zoomed')  # This maximizes the window
+        self.resizable(True, True)
+
+        # Add these lines to make content expand properly:
+        self.rowconfigure(0, weight=1)
+        self.columnconfigure(0, weight=1)
+        self.columnconfigure(1, weight=1)
+        self.columnconfigure(2, weight=1)
+        
         # main frame
         self.main_frame = ttk.Frame(self)
-        self.main_frame.grid(row=0, column=0, sticky=tk.NSEW, padx=10, pady=10)
-        self.main_frame.rowconfigure(0, weight=1)
+        self.main_frame.grid(row=0, column=1, sticky=tk.NSEW, padx=20, pady=20)
+        self.main_frame.rowconfigure(0, weight=0)
         self.main_frame.rowconfigure(1, weight=1)
+        self.main_frame.columnconfigure(0, weight=1)
+        
         # up frame
         self.up_frame = ttk.Frame(self.main_frame)
-        self.up_frame.grid(column=0, row=0, sticky=tk.NSEW)
+        self.up_frame.grid(column=0, row=0, sticky=tk.EW, pady=(0, 20))
+        self.up_frame.columnconfigure(0, weight=1)
 
         # down frame
         self.down_frame = ttk.Frame(self.main_frame)
         self.down_frame.grid(column=0, row=1, sticky=tk.NSEW)
+        self.down_frame.columnconfigure(0, weight=1)
 
         # Facility Label frame
         self.fac_config_lf = ttk.LabelFrame(
@@ -43,11 +53,11 @@ class ConfigWindow(tk.Toplevel):
         self.fac_config_lf.grid(
             column=0,
             row=0,
-            pady=5,
-            rowspan=4,
-            columnspan=3,
+            pady=10,
+            padx=20,
             sticky=tk.EW
         )
+        self.fac_config_lf.columnconfigure(1, weight=1)
 
         # Labels
         self.fc_name_lb = ttk.Label(self.fac_config_lf, text="Facility Name:")
@@ -81,8 +91,8 @@ class ConfigWindow(tk.Toplevel):
         )
 
         # Entries
-        self.fc_name_ent = ttk.Entry(self.fac_config_lf)
-        self.fc_name_ent.grid(column=1, row=1, sticky=tk.E, padx=15)
+        self.fc_name_ent = ttk.Entry(self.fac_config_lf, width=30)
+        self.fc_name_ent.grid(column=1, row=1, sticky=tk.EW, padx=15)
 
         # fc_icon_ent = ttk.Entry(fac_config_lf)
         # fc_icon_ent.grid(column=1, row=2, sticky=tk.E, padx=15)
@@ -93,16 +103,18 @@ class ConfigWindow(tk.Toplevel):
         self.fc_table_num_ent = ttk.Entry(
             self.fac_config_lf,
             validate='all',
-            validatecommand=(vcmd_t, "%P")
+            validatecommand=(vcmd_t, "%P"),
+            width=30
         )
-        self.fc_table_num_ent.grid(column=1, row=2, sticky=tk.E, padx=15)
+        self.fc_table_num_ent.grid(column=1, row=2, sticky=tk.EW, padx=15)
 
         self.fc_seat_num_ent = ttk.Entry(
             self.fac_config_lf,
             validate='all',
-            validatecommand=(vcmd_s, "%P")
+            validatecommand=(vcmd_s, "%P"),
+            width=30
         )
-        self.fc_seat_num_ent.grid(column=1, row=3, sticky=tk.E, padx=15)
+        self.fc_seat_num_ent.grid(column=1, row=3, sticky=tk.EW, padx=15)
 
         # buttons
         self.fc_save_btn = ttk.Button(
@@ -128,8 +140,11 @@ class ConfigWindow(tk.Toplevel):
         # Menu Label Frame
         self.menu_conf_lf = ttk.LabelFrame(
             self.down_frame, text="Menu Configuration")
-        # self.menu_conf_lf.config(width=450)
-        self.menu_conf_lf.grid(column=0, row=0)
+        self.menu_conf_lf.grid(column=0, row=0, padx=20, pady=10, sticky=tk.NSEW)
+        self.menu_conf_lf.columnconfigure(0, weight=1)
+        self.menu_conf_lf.columnconfigure(1, weight=1)
+        self.menu_conf_lf.columnconfigure(2, weight=1)
+        self.menu_conf_lf.rowconfigure(0, weight=1)
 
         # TreeView
 
@@ -164,12 +179,14 @@ class ConfigWindow(tk.Toplevel):
         self.add_prd_lbf = ttk.LabelFrame(
             self.menu_conf_lf, text="Add product")
         self.add_prd_lbf.grid(column=0, row=7, pady=10,
-                              padx=5,  columnspan=3, sticky=tk.EW)
+                              padx=10, columnspan=3, sticky=tk.EW)
+        self.add_prd_lbf.columnconfigure(1, weight=1)
 
         self.remove_prd_lbf = ttk.LabelFrame(
             self.menu_conf_lf, text="Remove product")
         self.remove_prd_lbf.grid(
-            column=0, row=8, pady=10, padx=5,  columnspan=3, sticky=tk.EW)
+            column=0, row=8, pady=10, padx=10, columnspan=3, sticky=tk.EW)
+        self.remove_prd_lbf.columnconfigure(1, weight=1)
 
         # Label and entrys
 
@@ -182,11 +199,11 @@ class ConfigWindow(tk.Toplevel):
         self.food_price_lbl.grid(
             column=0, row=1, sticky=tk.W, padx=10, pady=10)
 
-        self.food_name_entry = ttk.Entry(self.add_prd_lbf)
-        self.food_name_entry.grid(column=1, row=0, pady=10, padx=10)
+        self.food_name_entry = ttk.Entry(self.add_prd_lbf, width=25)
+        self.food_name_entry.grid(column=1, row=0, pady=10, padx=10, sticky=tk.EW)
 
-        self.food_price_entry = ttk.Entry(self.add_prd_lbf)
-        self.food_price_entry.grid(column=1, row=1, pady=10, padx=10)
+        self.food_price_entry = ttk.Entry(self.add_prd_lbf, width=25)
+        self.food_price_entry.grid(column=1, row=1, pady=10, padx=10, sticky=tk.EW)
 
         self.pr_id_lbl = ttk.Label(
             self.remove_prd_lbf, text="Product Selected:")
@@ -346,7 +363,7 @@ class ConfigWindow(tk.Toplevel):
                 update_query = """UPDATE fac_config
                 SET fac_name = ?,
                 table_num = ?,
-                seat_num = ?,
+                seat_num = ?
                 WHERE id = ?
                 """
                 self.fac_db.update(

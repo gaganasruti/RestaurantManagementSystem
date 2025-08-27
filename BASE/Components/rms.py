@@ -1,11 +1,6 @@
-"""
-Restaurant Management System v0.1.2 NA,
-    App is made to facilitate restaurant management processes.
-
-Developed by Aliyev Nurlan in Dec 2022
-    Last upgrades: Jan 2023
-"""
-
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from mainwindow import MainWindow
 from ctypes import windll
 windll.shcore.SetProcessDpiAwareness(1)

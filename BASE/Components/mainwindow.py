@@ -9,8 +9,7 @@ from configwindow import ConfigWindow
 from kitchenwindow import KitchenWindow
 from createorders import CreateOrders
 from aboutwindow import AboutWindow
-from database import Database
-
+from Database import Database
 # basedir = os.path.dirname(__file__)
 # print(basedir)
 
@@ -29,15 +28,22 @@ class MainWindow(tk.Tk):
 
         self.geometry(
             f'{self.win_width}x{self.win_height}+{self.center_x}+{self.center_y}')
-        self.resizable(0, 0)
+        self.resizable(1, 1)  # Allow resizing in both directions
         self.title('Restaurant Management System')
 
         self.m_frame = ttk.Frame(self, width=600, height=400)
         self.m_frame.grid(row=0, column=0,  sticky=tk.NSEW)
 
+# Add these new lines here:
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure(0, weight=1)
+        self.m_frame.grid_rowconfigure(0, weight=1)
+        self.m_frame.grid_columnconfigure(0, weight=1)
+
         icon_path = os.path.join(os.path.dirname(
             os.path.dirname(__file__)), 'assets', 'icon_m.png')
         self.icon_image = Image.open(icon_path)
+        
         self.python_image = ImageTk.PhotoImage(self.icon_image)
 
         self.iconphoto(True, self.python_image)
@@ -62,9 +68,10 @@ class MainWindow(tk.Tk):
 
         self.config(menu=self.menubar)
 
-        self.img = Image.open(os.path.join(
+        # Store original image for resizing
+        self.original_img = Image.open(os.path.join(
             os.path.dirname(os.path.dirname(__file__)), 'assets', 'main_win_ph.png'))
-        self.img = self.img.resize((250, 250), Image.Resampling.LANCZOS)
+        self.img = self.original_img.resize((250, 250), Image.Resampling.LANCZOS)
         self.img = ImageTk.PhotoImage(self.img)
         self.panel = tk.Label(
             self.m_frame,
@@ -76,9 +83,33 @@ class MainWindow(tk.Tk):
         self.panel.image = self.img
         self.panel.grid(row=0, column=0, sticky=tk.NSEW, padx=90, pady=35)
 
+         # Add this new line right after:
+        self.bind('<Configure>', self.resize_image)
+
         self.vers = tk.Label(
             self.m_frame, text="v0.1.2, N.A", font=("Helvetica", 8))
         self.vers.grid(row=1, column=0, sticky=tk.SW, padx=10)
+        def resize_image(self, event=None):
+            if event and event.widget != self:
+              return  # Only resize for main window events
+        
+        # Get current window size
+        window_width = self.winfo_width()
+        window_height = self.winfo_height()
+        
+        # Calculate new image size (proportional to window size)
+        new_size = min(int(window_width * 0.4), int(window_height * 0.6), 400)
+        new_size = max(new_size, 100)  # Minimum size
+        
+        # Resize the original image
+        resized_img = self.original_img.resize((new_size, new_size), Image.Resampling.LANCZOS)
+        self.img = ImageTk.PhotoImage(resized_img)
+        
+        # Update the label
+        self.panel.configure(image=self.img)
+        self.panel.image = self.img
+
+    def check_databases(self):
         self.check_databases()
 
     def check_databases(self):
@@ -122,3 +153,23 @@ class MainWindow(tk.Tk):
     def print_win(self):
         print_win = PrintOrders(self)
         print_win.grab_set()
+
+    def resize_image(self, event=None):
+        if event and event.widget != self:
+            return  # Only resize for main window events
+        
+        # Get current window size
+        window_width = self.winfo_width()
+        window_height = self.winfo_height()
+        
+        # Calculate new image size (proportional to window size)
+        new_size = min(int(window_width * 0.4), int(window_height * 0.6), 400)
+        new_size = max(new_size, 100)  # Minimum size
+        
+        # Resize the original image
+        resized_img = self.original_img.resize((new_size, new_size), Image.Resampling.LANCZOS)
+        self.img = ImageTk.PhotoImage(resized_img)
+        
+        # Update the label
+        self.panel.configure(image=self.img)
+        self.panel.image = self.img

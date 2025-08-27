@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from orderedproducts import OrderedProducts
-from database import Database
+from Database import Database
 
 
 class KitchenWindow(tk.Toplevel):
