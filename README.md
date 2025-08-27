@@ -45,7 +45,7 @@
 
 Clone the repo to your local machine:
 ```
- git clone https://github.com/nurlan-aliyev/RestaurantManagementSystem.git
+ git clone https://github.com/gaganasruti/RestaurantManagementSystem.git
  cd RestaurantManagementSystem
 ```
 
